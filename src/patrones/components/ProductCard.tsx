@@ -11,12 +11,14 @@ import { ProductButtons } from './ProductButtons';
 interface Props {
     product: Product;
     children?: ReactElement | ReactElement[];
+    className?: string;
+    style?: React.CSSProperties;
 }
 
 export const ProductContext = createContext({} as ProductContextProps);
 const { Provider } = ProductContext;
 
-export const ProductCard = ({ product, children }: Props) => {
+export const ProductCard = ({ product, children, className, style }: Props) => {
 
     const { counter, inscreaseBy } = useProduct(0);
 
@@ -28,7 +30,7 @@ export const ProductCard = ({ product, children }: Props) => {
                 product
             }
         }>
-            <div className={styles.productCard}>
+            <div className={`${styles.productCard} ${className}`} style={style}>
                 {children}
             </div>
         </Provider>

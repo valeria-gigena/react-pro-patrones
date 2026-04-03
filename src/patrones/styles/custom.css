@@ -1,0 +1,13 @@
+.bg-dark {
+    background-color: #343a40 !important;
+}
+
+.text-white {
+    color: #f8f9fa !important;
+}
+
+.custom-image {
+   padding: 10px;
+   border-radius: 20px !important;
+   width: calc(100% - 20px) !important;
+}

@@ -1,10 +1,12 @@
-import { useContext } from 'react';
-import styles from '../styles/styles.module.css'
+import { PropsWithChildren, useContext } from 'react';
+
 import { ProductContext } from './ProductCard';
 
-export const ProductTitle = () => {
+export const ProductTitle = ({className}: {className?: string}) => {
     const { product } = useContext(ProductContext);
     return (
-        <span className={styles.productDescription}>{product.title}</span>
+        <span className={`{styles.productDescription} ${className || ''}`}>
+            {product.title}
+        </span>
     )
 }

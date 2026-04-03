@@ -1,5 +1,5 @@
-import { BrowserRouter } from "react-router-dom";
-import { Routes, Route, NavLink } from "react-router-dom";
+
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import logo from '../logo.svg';
 
 import { Suspense } from "react";
