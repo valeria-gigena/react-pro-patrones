@@ -1,31 +1,40 @@
+import { ReactElement ,createContext } from 'react';
 import styles from '../styles/styles.module.css'
 import { useProduct } from '../hooks/useProduct'
-import noImage from '../assets/no-image.jpg'
-import { Product } from '../interfaces/product.interface';
+
+import { Product, ProductContextProps } from '../interfaces/product.interface';
+import { ProductTitle } from './ProductTitle';
+import { ProductImg } from './ProductImg';
+import { ProductButtons } from './ProductButtons';
+
 
 interface Props {
     product: Product;
+    children?: ReactElement | ReactElement[];
 }
 
-export const ProductCard = ({ product }: Props) => {
+export const ProductContext = createContext({} as ProductContextProps);
+const { Provider } = ProductContext;
+
+export const ProductCard = ({ product, children }: Props) => {
 
     const { counter, inscreaseBy } = useProduct(0);
 
-
     return (
-        <div className={styles.productCard}>
-            {/* <img src={noImage} alt="No Image" className={styles.productImage} style={{width:'95%'}}/> */}
-            {<img src={product.img || noImage} alt={product.title} className={styles.productImage} style={{ width: '100%', borderRadius: '15px' }} />}
-            <span className={styles.productDescription}>{product.title}</span>
-            <div className={styles.buttonsContainer}>
-                <button className={styles.buttonMinus} onClick={() => inscreaseBy(-1)}>
-                    -
-                </button>
-                <div className={styles.countLabel}>{counter}</div>
-                <button className={styles.buttonAdd} onClick={() => inscreaseBy(1)}>
-                    +
-                </button>
+        <Provider value={
+            {
+                counter,
+                inscreaseBy,
+                product
+            }
+        }>
+            <div className={styles.productCard}>
+                {children}
             </div>
-        </div>
+        </Provider>
     )
 }
+
+ProductCard.Title = ProductTitle
+ProductCard.Img = ProductImg
+ProductCard.Buttons = ProductButtons

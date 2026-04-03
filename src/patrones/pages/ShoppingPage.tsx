@@ -1,14 +1,38 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { ProductCard } from '../components/ProductCard'
+import { ProductImg } from '../components/ProductImg'
+import { Product } from '../interfaces/product.interface';
+import { ProductButtons } from '../components/ProductButtons';
 
 export const ShoppingPage = () => {
+
+    const producto: Product = {
+        id: '1',
+        title: 'Coffee Mug - 350ml',
+        img: './coffee-mug.png'
+    }
+
+    const product2: Product = {
+        id: '2',
+        title: 'Coffee Mug - 500ml',
+    }
+
+ 
+
     return (
         <div>
             <h1>Shopping Page</h1>
             <hr />
             <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
-                <ProductCard product={{ id: '1', title: 'Coffee Mug', img: './coffee-mug.png' }} />
-                <ProductCard product={{ id: '2', title: 'T-Shirt'}} />
+
+                <ProductCard product={producto}>
+                    <ProductImg ></ProductImg>
+                    <ProductButtons></ProductButtons>
+                </ProductCard>
+
+                <ProductCard product={product2}>
+                    <ProductCard.Title ></ProductCard.Title>
+                </ProductCard>
             </div>
         </div>
     )
