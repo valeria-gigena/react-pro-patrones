@@ -6,6 +6,6 @@ export interface Product {
 
 export interface ProductContextProps {
     counter: number;
-    inscreaseBy: (value: number) => void;
+    increaseBy: (value: number) => void;
     product: Product;
 }

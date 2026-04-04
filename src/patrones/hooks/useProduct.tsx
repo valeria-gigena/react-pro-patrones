@@ -5,7 +5,7 @@ export const useProduct = (initialValue: number) => {
     return (
         {
             counter,
-            inscreaseBy: (value: number) => {
+            increaseBy: (value: number) => {
                 setCounter(prev => Math.max(prev + value, 0));
             }
         }

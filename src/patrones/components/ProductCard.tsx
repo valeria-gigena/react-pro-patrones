@@ -20,13 +20,13 @@ const { Provider } = ProductContext;
 
 export const ProductCard = ({ product, children, className, style }: Props) => {
 
-    const { counter, inscreaseBy } = useProduct(0);
+    const { counter, increaseBy } = useProduct(0);
 
     return (
         <Provider value={
             {
                 counter,
-                inscreaseBy,
+                increaseBy,
                 product
             }
         }>

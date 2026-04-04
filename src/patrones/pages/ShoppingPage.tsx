@@ -1,45 +1,55 @@
-import React, { useContext } from 'react'
-import { ProductCard } from '../components/ProductCard'
-import { ProductImg } from '../components/ProductImg'
-import { Product } from '../interfaces/product.interface';
-import { ProductButtons } from '../components/ProductButtons';
+import React, { useContext } from "react";
+import { ProductCard } from "../components/ProductCard";
+import { ProductImg } from "../components/ProductImg";
+import { Product } from "../interfaces/product.interface";
+import { ProductButtons } from "../components/ProductButtons";
+import { ProductTitle } from "../components/ProductTitle";
 
-import '../styles/custom.css';
+import "../styles/custom.css";
 
 export const ShoppingPage = () => {
+  const products: Product[] = [
+    {
+      id: "1",
+      title: "Coffee Mug - 350ml",
+      img: "./coffee-mug.png",
+    },
+    {
+      id: "2",
+      title: "Coffee Mug - 500ml",
+      img: './coffee-mug2.png'
+    },
+  ];
 
-    const producto: Product = {
-        id: '1',
-        title: 'Coffee Mug - 350ml',
-        img: './coffee-mug.png'
-    }
+  return (
+    <div>
+      <h1>Shopping Page</h1>
+      <hr />
+      <div style={{ display: "flex", flexDirection: "row", flexWrap: "wrap" }}>
 
-    const product2: Product = {
-        id: '2',
-        title: 'Coffee Mug - 500ml',
-    }
-
-    return (
-        <div >
-            <h1 >Shopping Page</h1>
-            <hr />
-            <div style={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap' }}>
-
-                <ProductCard product={producto}   >
-                    <ProductImg ></ProductImg>
-                    <ProductButtons></ProductButtons>
-                </ProductCard>
-
-                <ProductCard product={product2} className='bg-dark'>
-                    <ProductImg className='custom-image'></ProductImg>
-                    <ProductCard.Title className='text-white' ></ProductCard.Title>
-                </ProductCard>
-
-                    <ProductCard product={producto} style={{ backgroundColor: 'blue' }}   >
-                    <ProductImg ></ProductImg>
-                    <ProductButtons></ProductButtons>
-                </ProductCard>
-            </div>
+        <div className="shopping-cart">
+             <ProductCard key={products[0].id} product={products[0]} className="bg-dark text-white">
+            <ProductImg></ProductImg>
+            <ProductTitle style={{ fontWeight: 'bld' }}></ProductTitle>
+            <ProductButtons  style={{
+                        display: 'flex',
+                        justifyContent: 'end',
+                        color : 'white'
+                    }}></ProductButtons>
+          </ProductCard>
         </div>
-    )
-}
+        {products.map((producto) => (
+          <ProductCard key={producto.id} product={producto} className="bg-dark text-white">
+            <ProductImg></ProductImg>
+            <ProductTitle style={{ fontWeight: 'bld' }}></ProductTitle>
+            <ProductButtons  style={{
+                        display: 'flex',
+                        justifyContent: 'end',
+                        color : 'white'
+                    }}></ProductButtons>
+          </ProductCard>
+        ))}
+      </div>
+    </div>
+  );
+};
