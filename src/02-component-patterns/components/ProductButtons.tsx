@@ -18,13 +18,13 @@ export const ProductButtons = ({ className, style }: Props) => {
             style={ style }
         >
             <button
-                className={ styles.buttonMinus } style ={style}
-                onClick={ () => increaseBy( -1 )  }> - </button>
+                className={ styles.buttonMinus }
+                onClick={ () => increaseBy( -1 ) }> - </button>
 
             <div className={ styles.countLabel }> { counter } </div>
 
             <button
-                className={ styles.buttonAdd }   style ={style}
+                className={ styles.buttonAdd }
                 onClick={ () => increaseBy( +1 ) }> + </button>
         </div>
     );

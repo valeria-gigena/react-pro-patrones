@@ -4,20 +4,19 @@
     background-color: white;
     border-radius: 15px;
     color: black;
-    padding-bottom: 15px;
+    padding-bottom: 5px;
     width: 250px;
     margin-right: 5px;
     margin-top: 5px;
-    padding: 15px;
 }
 
 .productImg {
-   border-radius: 15px 15px 0px 0px;
-   width: 200px;
+    border-radius: 15px 15px 0px 0px;
+    width: 100%;
 }
 
 .productDescription {
-    margin: 10px;  
+    margin: 10px;
 }
 
 .buttonsContainer {
